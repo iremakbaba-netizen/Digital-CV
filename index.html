@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>İrem Akbaba — Marketing Specialist</title>
+<style>
+:root{
+  --beige:#E1DBC9;
+  --slate:#6B7B84;
+  --brown:#5E4B3B;
+  --pine:#2D4530;
+  --charcoal:#3C3C3C;
+  --paper:#f5f1e8;
+  --ink:#2a2420;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Georgia',serif;background:var(--paper);color:var(--ink);line-height:1.7;overflow-x:hidden;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5vw;height:56px;background:var(--paper);border-bottom:1px solid rgba(94,75,59,.15);}
+.nav-logo{font-size:13px;letter-spacing:.12em;color:var(--brown);font-family:system-ui,sans-serif;}
+.nav-links{display:flex;gap:32px;}
+.nav-links a{font-size:11px;text-decoration:none;color:var(--charcoal);opacity:.6;letter-spacing:.12em;text-transform:uppercase;transition:opacity .2s,color .2s;font-family:system-ui,sans-serif;}
+.nav-links a:hover{opacity:1;color:var(--pine);}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:100px 5vw 80px;max-width:960px;margin:0 auto;}
+.hero-eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--slate);margin-bottom:28px;font-family:system-ui,sans-serif;}
+.hero-name{font-size:clamp(52px,8vw,96px);font-weight:400;line-height:.95;margin-bottom:24px;letter-spacing:-.03em;color:var(--ink);}
+.hero-name .last{color:var(--brown);display:block;}
+.hero-meta{font-size:13px;color:var(--charcoal);opacity:.6;font-family:system-ui,sans-serif;margin-bottom:28px;line-height:2.1;letter-spacing:.02em;}
+.hero-meta strong{opacity:1;color:var(--charcoal);font-weight:500;}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:40px;}
+.badge{font-size:10px;padding:5px 16px;border:1px solid var(--slate);color:var(--slate);font-family:system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;}
+.hero-punchline{font-size:16px;line-height:1.95;color:var(--charcoal);max-width:520px;margin-bottom:48px;font-family:system-ui,sans-serif;opacity:.8;}
+.hero-punchline em{color:var(--pine);font-style:normal;font-weight:500;opacity:1;}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;}
+.btn{display:inline-block;padding:13px 32px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;transition:all .25s;font-family:system-ui,sans-serif;cursor:pointer;}
+.btn-primary{background:var(--pine);color:var(--beige);border:1.5px solid var(--pine);}
+.btn-primary:hover{background:#1f3322;}
+.btn-outline{background:transparent;color:var(--charcoal);border:1.5px solid rgba(60,60,60,.3);}
+.btn-outline:hover{border-color:var(--charcoal);}
+
+/* DIVIDER */
+hr.divider{border:none;border-top:1px solid rgba(94,75,59,.15);max-width:1200px;margin:0 5vw;}
+
+/* SECTIONS */
+section{padding:90px 5vw;max-width:1100px;margin:0 auto;}
+.section-label{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--slate);margin-bottom:14px;font-family:system-ui,sans-serif;}
+.section-title{font-size:clamp(26px,4vw,44px);font-weight:400;line-height:1.1;margin-bottom:52px;letter-spacing:-.02em;color:var(--ink);}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:36px;}
+.timeline::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:1px;background:rgba(94,75,59,.2);}
+.tl-item{position:relative;margin-bottom:60px;}
+.tl-dot{position:absolute;left:-40px;top:7px;width:9px;height:9px;border-radius:50%;border:1.5px solid var(--slate);background:var(--paper);}
+.tl-dot.filled{background:var(--brown);border-color:var(--brown);}
+.tl-dot.pine{background:var(--pine);border-color:var(--pine);}
+.tl-period{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);margin-bottom:8px;font-family:system-ui,sans-serif;}
+.tl-company{font-size:21px;font-weight:400;margin-bottom:4px;color:var(--ink);}
+.tl-role{font-size:13px;color:var(--brown);margin-bottom:14px;font-family:system-ui,sans-serif;letter-spacing:.04em;}
+.tl-role.pine{color:var(--pine);}
+.tl-desc{font-size:14px;line-height:1.9;color:var(--charcoal);font-family:system-ui,sans-serif;max-width:660px;opacity:.8;}
+.tl-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;}
+.tag{font-size:10px;padding:4px 12px;border:1px solid rgba(94,75,59,.25);color:var(--brown);font-family:system-ui,sans-serif;letter-spacing:.06em;}
+
+/* PORTFOLIO */
+.portfolio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(94,75,59,.15);border:1px solid rgba(94,75,59,.15);}
+.port-card{background:var(--paper);padding:36px 28px;transition:background .25s;}
+.port-card:hover{background:var(--beige);}
+.port-num{font-size:10px;color:var(--slate);letter-spacing:.18em;margin-bottom:18px;font-family:system-ui,sans-serif;}
+.port-title{font-size:17px;margin-bottom:10px;font-weight:400;color:var(--ink);}
+.port-desc{font-size:13px;color:var(--charcoal);line-height:1.8;font-family:system-ui,sans-serif;margin-bottom:16px;opacity:.7;}
+.port-link{font-size:11px;color:var(--pine);text-decoration:none;letter-spacing:.08em;font-family:system-ui,sans-serif;border-bottom:1px solid rgba(45,69,48,.3);padding-bottom:1px;transition:border-color .2s;}
+.port-link:hover{border-color:var(--pine);}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid rgba(94,75,59,.15);}
+.skill-group{padding:32px 28px;border-right:1px solid rgba(94,75,59,.15);}
+.skill-group:last-child{border-right:none;}
+.skill-cat{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--slate);margin-bottom:16px;font-family:system-ui,sans-serif;}
+.skill-list{list-style:none;}
+.skill-list li{font-size:13px;padding:7px 0;border-bottom:1px solid rgba(94,75,59,.1);color:var(--charcoal);font-family:system-ui,sans-serif;opacity:.8;}
+.skill-list li:last-child{border-bottom:none;}
+
+/* HOBBIES & LANGUAGES */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:48px;}
+.hobby-list{list-style:none;}
+.hobby-list li{font-size:14px;padding:10px 0;border-bottom:1px solid rgba(94,75,59,.12);color:var(--charcoal);font-family:system-ui,sans-serif;display:flex;align-items:center;gap:12px;}
+.hobby-list li:last-child{border-bottom:none;}
+.hobby-icon{font-size:16px;width:28px;text-align:center;flex-shrink:0;}
+.lang-list{list-style:none;}
+.lang-list li{font-size:14px;padding:10px 0;border-bottom:1px solid rgba(94,75,59,.12);color:var(--charcoal);font-family:system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center;}
+.lang-list li:last-child{border-bottom:none;}
+.lang-level{font-size:11px;color:var(--slate);letter-spacing:.08em;font-family:system-ui,sans-serif;}
+
+/* CONTACT */
+#contact{text-align:center;}
+.contact-box{border:1px solid rgba(94,75,59,.2);padding:72px 40px;max-width:600px;margin:0 auto;background:var(--beige);}
+.contact-box p{font-size:15px;color:var(--charcoal);margin-bottom:10px;font-family:system-ui,sans-serif;opacity:.8;}
+.contact-detail{font-size:14px;color:var(--brown);font-family:system-ui,sans-serif;margin-bottom:6px;letter-spacing:.02em;}
+.contact-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px;}
+
+footer{border-top:1px solid rgba(94,75,59,.15);padding:24px 5vw;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:var(--slate);font-family:system-ui,sans-serif;letter-spacing:.06em;}
+
+@media(max-width:900px){
+  .portfolio-grid{grid-template-columns:1fr 1fr;}
+  .skills-grid{grid-template-columns:1fr 1fr;}
+  .skill-group{border-bottom:1px solid rgba(94,75,59,.12);}
+  .two-col{grid-template-columns:1fr;}
+  .nav-links{display:none;}
+}
+@media(max-width:600px){
+  .portfolio-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <span class="nav-logo">İrem Akbaba</span>
+  <div class="nav-links">
+    <a href="#journey">Journey</a>
+    <a href="#portfolio">Work</a>
+    <a href="#skills">Skills</a>
+    <a href="#extras">More</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div id="hero">
+  <div class="hero-text">
+    <p class="hero-eyebrow">Marketing Specialist</p>
+    <h1 class="hero-name">İrem<span class="last">Akbaba</span></h1>
+    <p class="hero-meta">
+      <strong>Marmara University</strong> · Metallurgy & Materials Engineering<br>
+      <strong>Kofana Digital</strong> · Salesforce Partner · Marketing Specialist
+    </p>
+
+    <p class="hero-punchline">From pipettes to campaigns, and loving every step.</p>
+    <div class="hero-cta">
+      <a href="#journey" class="btn btn-primary">My Story</a>
+      <a href="#contact" class="btn btn-outline">Get in Touch</a>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- JOURNEY -->
+<section id="journey">
+  <p class="section-label">Career Journey</p>
+  <h2 class="section-title">From the lab to the field,<br>from the field to the brand.</h2>
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <p class="tl-period">2020 – 2023</p>
+      <h3 class="tl-company">R&D & Laboratory</h3>
+      <p class="tl-role">İğrek Makine A.Ş. / TÜBİTAK</p>
+      <p class="tl-desc">Everything started with engineering curiosity. At İğrek Makine, I developed material design modules using CAD SolidWorks in the R&D test laboratory. Then, under TÜBİTAK's 2209-A Student Research Program, I developed a PHB biopolymer patch with controlled metformin release aimed at alleviating diabetic patients' ocular damage — a project that qualified for grant funding after nearly a year of lab research.</p>
+      <div class="tl-tags">
+        <span class="tag">SolidWorks CAD</span><span class="tag">R&D</span><span class="tag">TÜBİTAK 2209-A</span><span class="tag">Biopolymer Research</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <p class="tl-period">Aug 2022 – Apr 2023</p>
+      <h3 class="tl-company">Anadolu ISUZU</h3>
+      <p class="tl-role">Sales & Marketing — Talent Pick-up Intern</p>
+      <p class="tl-desc">First step from laboratory to commerce. Conducted research on international markets, analyzed market dynamics, competitor firms and customer needs, and tracked all processes from order procurement to shipment. Utilized Power BI dashboards to make sales data easily accessible and actionable.</p>
+      <div class="tl-tags">
+        <span class="tag">Power BI</span><span class="tag">Market Research</span><span class="tag">Competitor Analysis</span><span class="tag">Sales Reporting</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot filled"></div>
+      <p class="tl-period">Aug 2023 – Sep 2024</p>
+      <h3 class="tl-company">Brown-Forman Türkiye</h3>
+      <p class="tl-role">Sales & Marketing Management Trainee — Jack Daniel's</p>
+      <p class="tl-desc">The turning point. Started in field sales achieving significant targets across on-trade, modern, and traditional channels — then crossed over to brand marketing. Took part in building a brand strategy from scratch in the Turkish market: developing brand identity and storytelling, building the Jack Daniel's community, and planning bartender & alcohol education trainings. Organized brand events and hands-on workshops. Created the visual set for the brand and led the selection and design of all field materials — branded glassware, bar equipment and on-trade tools. Also led the Geovision project within commercial marketing.</p>
+      <div class="tl-tags">
+        <span class="tag">Brand Strategy</span><span class="tag">Community Building</span><span class="tag">Event Management</span><span class="tag">Bartender Trainings</span><span class="tag">Visual Identity</span><span class="tag">Field Materials</span><span class="tag">POSM</span><span class="tag">Field Sales</span>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot pine"></div>
+      <p class="tl-period">Nov 2024 – Present</p>
+      <h3 class="tl-company">Kofana Digital</h3>
+      <p class="tl-role pine">Marketing Specialist — Salesforce Partner</p>
+      <p class="tl-desc">Now operating at the ecosystem layer. Developing and implementing local online and offline marketing strategies for Salesforce products and Kofana Digital. Using CRM data to build segmentation models and data-driven retention & acquisition strategies. Designing automated communication flows via Salesforce Marketing Cloud. Optimizing Google Ads, LinkedIn Ads and Meta campaigns to maximize ROI. Managing end-to-end sponsorship agreements for local and international events. Producing SEO-friendly blog, podcast and live webinar content to increase brand awareness.</p>
+      <div class="tl-tags">
+        <span class="tag">Salesforce MC</span><span class="tag">CRM & Segmentation</span><span class="tag">Google Ads</span><span class="tag">LinkedIn Ads</span><span class="tag">Meta Ads</span><span class="tag">SEO</span><span class="tag">Webinar / Podcast</span><span class="tag">Sponsorship</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PORTFOLIO -->
+<section id="portfolio">
+  <p class="section-label">Selected Work</p>
+  <h2 class="section-title">Projects & Campaigns</h2>
+  <div class="portfolio-grid">
+    <div class="port-card">
+      <p class="port-num">01</p>
+      <h3 class="port-title">Webinar & Podcast Series</h3>
+      <p class="port-desc">Planned, coordinated and published regular webinar and podcast content on the Salesforce ecosystem at Kofana Digital. Content strategy focused on brand awareness and lead generation.</p>
+      <a href="https://www.kofana.com/kaynaklar/webinar-podcast" target="_blank" class="port-link">View on kofana.com ↗</a>
+    </div>
+    <div class="port-card">
+      <p class="port-num">02</p>
+      <h3 class="port-title">Event & Sponsorship Management</h3>
+      <p class="port-desc">End-to-end sponsorship agreements and event coordination — from local audience-focused events to international conferences. Includes Brown-Forman and Kofana processes.</p>
+    </div>
+    <div class="port-card">
+      <p class="port-num">03</p>
+      <h3 class="port-title">Digital Ad Campaigns</h3>
+      <p class="port-desc">Design, management and continuous optimization of Google Ads, LinkedIn Ads and Meta campaigns. ROI-maximization and audience segmentation-focused approach.</p>
+    </div>
+    <div class="port-card">
+      <p class="port-num">04</p>
+      <h3 class="port-title">CRM & Automation Flows</h3>
+      <p class="port-desc">Personalized communication automations and customer segmentation models on Salesforce Marketing Cloud. Data-driven retention and acquisition strategies.</p>
+    </div>
+    <div class="port-card">
+      <p class="port-num">05</p>
+      <h3 class="port-title">Jack Daniel's Turkey</h3>
+      <p class="port-desc">Part of building an iconic brand from zero in the Turkish market. Brand strategy, community building, bartender trainings, events, visual sets and field material design.</p>
+    </div>
+    <div class="port-card">
+      <p class="port-num">06</p>
+      <h3 class="port-title">SEO Content & Brand Voice</h3>
+      <p class="port-desc">SEO-friendly blog content, brand-awareness publications and engagement-driven content planning. Technical and creative writing combined in one voice.</p>
+      <a href="https://www.kofana.com/trend-raporlari-ve-blog" target="_blank" class="port-link">View on kofana.com ↗</a>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Expertise</p>
+  <h2 class="section-title">Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <p class="skill-cat">Platforms</p>
+      <ul class="skill-list">
+        <li>Salesforce Marketing Cloud</li>
+        <li>Google Ads (Advanced)</li>
+        <li>Meta Ads Manager</li>
+        <li>LinkedIn Campaign Manager</li>
+        <li>Google Analytics (Intermediate)</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <p class="skill-cat">Analytics & Data</p>
+      <ul class="skill-list">
+        <li>CRM Segmentation</li>
+        <li>Power BI</li>
+        <li>Excel (Advanced)</li>
+        <li>Market & Competitor Analysis</li>
+        <li>ROI Optimization</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <p class="skill-cat">Content & Brand</p>
+      <ul class="skill-list">
+        <li>SEO (Advanced)</li>
+        <li>Webinar & Podcast</li>
+        <li>Canva (Advanced)</li>
+        <li>Agency Management</li>
+        <li>Brand Building</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <p class="skill-cat">Operations</p>
+      <ul class="skill-list">
+        <li>Event Management</li>
+        <li>Sponsorship Agreements</li>
+        <li>POSM Design & Production</li>
+        <li>Sales Funnel Content</li>
+        <li>Reporting & Tracking</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- EXTRAS -->
+<section id="extras">
+  <p class="section-label">Beyond Work</p>
+  <h2 class="section-title">Hobbies & Languages</h2>
+  <div class="two-col">
+    <div>
+      <p class="skill-cat" style="margin-bottom:20px;">Hobbies & Interests</p>
+      <ul class="hobby-list">
+        <li><span class="hobby-icon">✈️</span>Exploring new cultures and visiting different places</li>
+        <li><span class="hobby-icon">⛷️</span>Winter sports & outdoor activities</li>
+        <li><span class="hobby-icon">🎵</span>Polyphonic choir</li>
+        <li><span class="hobby-icon">🎸</span>Playing instruments</li>
+        <li><span class="hobby-icon">🌿</span>Nature sports & camping</li>
+      </ul>
+    </div>
+    <div>
+      <p class="skill-cat" style="margin-bottom:20px;">Languages</p>
+      <ul class="lang-list">
+        <li><span>Turkish</span><span class="lang-level">Native</span></li>
+        <li><span>English</span><span class="lang-level">B2 Level</span></li>
+
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Contact</p>
+  <h2 class="section-title">Let's connect.</h2>
+  <div class="contact-box">
+    <p>If you need a <em style="color:var(--brown);font-style:normal;font-weight:500;">marketing girl</em> — you know where to find me.</p>
+    <p class="contact-detail" style="margin-top:24px;">akbabairem3@gmail.com</p>
+    <p class="contact-detail">+90 531 912 21 88</p>
+    <div class="contact-links">
+      <a href="mailto:akbabairem3@gmail.com" class="btn btn-primary">Send Email</a>
+      <a href="https://www.linkedin.com/in/irem-akbaba-322195196/" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 İrem Akbaba</span>
+  <span>Sarıyer, Istanbul</span>
+</footer>
+</body>
+</html>
